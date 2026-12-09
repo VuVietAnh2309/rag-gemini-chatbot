@@ -29,26 +29,11 @@ def search_documents(query, k=5):
     
     return results
 
-# Gọi API Google Gemini
-import requests
+from gemini_api import generate
+
 
 def call_gemini_api(question, api_key):
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
-    headers = {'Content-Type': 'application/json'}
-    payload = {
-        "contents": [{"parts": [{"text": question}]}]
-    }
-
-    response = requests.post(api_url, json=payload, headers=headers)
-    
-    if response.status_code == 200:
-        try:
-            result = response.json()
-            return result['candidates'][0]['content']['parts'][0]['text']
-        except KeyError:
-            return "Không tìm thấy câu trả lời hợp lệ."
-    else:
-        return f"Lỗi {response.status_code}: {response.text}"
+    return generate(question, api_key=api_key)
 
 # Tích hợp tìm kiếm và sinh câu trả lời với Gemini API
 def generate_response_with_rag(query, api_key):
