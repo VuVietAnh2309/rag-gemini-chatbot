@@ -4,8 +4,8 @@ import faiss
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
-# Đường dẫn đến folder chứa các file QA
-folder_path = '/content/RAG_Gemini/Data'
+# Folder chứa các file QA: mặc định là Data/ cạnh file này, đổi bằng biến QA_DATA_DIR
+folder_path = os.environ.get('QA_DATA_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Data'))
 
 # Load mô hình Sentence Transformer cho tiếng Việt (phobert)
 model = SentenceTransformer('paraphrase-multilingual-mpnet-base-v2', device='cpu')

@@ -51,19 +51,16 @@ Phiên bản mới của **VA-VSS** tận dụng sức mạnh của **RAG** và 
 %cd /content/rag-gemini-chatbot
 ```
 
-### Bước 3: Cài đặt file môi trường nếu cần thiết
+### Bước 3: Đặt API key của Gemini
 ``` bash
-# Tạo file .env với nội dung env_content
-with open('.env', 'w') as f:
-    f.write(env_content)
-
-# Kiểm tra nội dung file đã tạo
-!cat .env
+%env GEMINI_API_KEY=your-api-key
+# Tuỳ chọn: đổi model (mặc định gemini-3.6-flash)
+%env GEMINI_MODEL=gemini-3.6-flash
 ```
 
 ### Bước 4: Cài đặt các gói phụ thuộc
 ``` bash
-!pip install -r requirments.txt
+!pip install -r requirements.txt
 ```
 
 ### Bước 5: Chạy file lưu faiss and qa data
